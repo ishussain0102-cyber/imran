@@ -47,6 +47,7 @@
   "worksFor": { "@type": "Organization", "name": "Bio Advance The Next Generation" },
   "alumniOf": { "@type": "CollegeOrUniversity", "name": "Hazara University" },
   "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "ISO 9001:2015 Internal Quality Auditor" },
+  "sameAs": ["https://www.linkedin.com/in/imran-hussain-96038569/"],
   "knowsLanguage": ["English", "Urdu", "Arabic", "Hindi", "Portuguese"],
   "knowsAbout": ["Biodiesel production", "Production operations", "Maintenance management", "Inventory control", "Supply chain and logistics", "ERP/SAP", "Process improvement", "HSE compliance", "ISO 9001:2015", "KPI management", "Vendor management"]
 }
@@ -324,6 +325,14 @@ section{padding:clamp(72px,10vw,128px) 0}
 .c-item > a{flex:1;min-width:0}
 .c-item > a::after{content:"";position:absolute;inset:0;border-radius:14px}
 .c-item{position:relative}
+.c-qr{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:14px;border:1px dashed var(--line-2)}
+.c-qr img{width:96px;height:96px;border-radius:8px;background:#fff;padding:4px;flex:none}
+.c-qr small{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.c-qr span{font-size:14.5px;color:var(--mute)}
+.nav-li{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);color:var(--mute);transition:color .2s,border-color .2s}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-li:hover{color:var(--amber);border-color:var(--amber)}
+.nav-li svg{width:16px;height:16px}
 .c-item .copy{position:relative;z-index:2}
 .c-item .copy{margin-left:auto;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sage);background:none;border:0;cursor:pointer;padding:8px}
 
@@ -395,7 +404,10 @@ footer a:hover{color:var(--ink)}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <div class="nav-right">
+    <a class="nav-li" href="https://www.linkedin.com/in/imran-hussain-96038569/" target="_blank" rel="noopener" aria-label="Imran Hussain on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
     <a class="btn btn-primary btn-sm nav-cta" href="mailto:imranhusain1762@hotmail.com?subject=Opportunity%20for%20Imran%20Hussain">Get in touch</a>
+    </div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
     </button>
@@ -751,6 +763,14 @@ footer a:hover{color:var(--ink)}
           <div class="c-item" style="cursor:default">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
             <div><small>Location</small><span>Portugal</span></div>
+          </div>
+          <a class="c-item" href="https://www.linkedin.com/in/imran-hussain-96038569/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            <div><small>LinkedIn</small><span>linkedin.com/in/imran-hussain-96038569</span></div>
+          </a>
+          <div class="c-qr">
+            <img src="assets/linkedin-qr.svg" width="96" height="96" alt="QR code linking to Imran Hussain's LinkedIn profile">
+            <div><small>Scan to connect</small><span>Open my LinkedIn profile on your phone.</span></div>
           </div>
         </div>
       </div>

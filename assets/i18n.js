@@ -255,6 +255,8 @@
     document.title = l === "en" ? enTitle : (T[l].title || enTitle);
     var h = document.documentElement;
     h.lang = { pt: "pt-PT", nl: "nl-NL", ar: "ar-SA" }[l] || "en"; h.dir = l === "ar" ? "rtl" : "ltr";
+    var cv = document.getElementById("cvLink");
+    if (cv) cv.setAttribute("href", "assets/" + ({ pt: "Imran_Hussain_CV_PT.pdf", nl: "Imran_Hussain_CV_NL.pdf", ar: "Imran_Hussain_CV_AR.pdf" }[l] || "Imran_Hussain_CV.pdf"));
     var sel = document.getElementById("langSel");
     if (sel) sel.value = l;
     h.classList.remove("i18n-wait");

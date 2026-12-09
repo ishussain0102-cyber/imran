@@ -17,7 +17,7 @@ window.__pickLang=function(){var S=["en","pt","nl","ar"],i,p;
  var L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
  for(i=0;i<L.length;i++){p=String(L[i]||"").toLowerCase().split("-")[0];if(S.indexOf(p)>-1)return p}
  return "en"};
-(function(){var l=window.__pickLang(),h=document.documentElement;if(l!=="en"){h.lang=l;h.classList.add("i18n-wait");if(l==="ar")h.dir="rtl";setTimeout(function(){h.classList.remove("i18n-wait")},2500)}})();
+(function(){var l=window.__pickLang(),h=document.documentElement;if(l!=="en"){h.lang={pt:"pt-PT",nl:"nl-NL",ar:"ar-SA"}[l]||l;h.classList.add("i18n-wait");if(l==="ar")h.dir="rtl";setTimeout(function(){h.classList.remove("i18n-wait")},2500)}})();
 </script>
 
 <meta property="og:type" content="profile">
@@ -451,9 +451,9 @@ footer a:hover{color:var(--ink)}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
       <select id="langSel" aria-label="Language">
         <option value="en" lang="en">EN</option>
-        <option value="pt" lang="pt">PT</option>
+        <option value="pt" lang="pt-PT">PT</option>
         <option value="nl" lang="nl">NL</option>
-        <option value="ar" lang="ar">عربي</option>
+        <option value="ar" lang="ar-SA">عربي</option>
       </select>
     </label>
     <a class="nav-li" href="https://www.linkedin.com/in/imran-hussain-96038569/" target="_blank" rel="noopener" aria-label="Imran Hussain on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>

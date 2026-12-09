@@ -10,6 +10,15 @@
 <meta name="theme-color" content="#0b100e">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
+<script>
+window.__pickLang=function(){var S=["en","pt","nl","ar"],i,p;
+ try{p=new URLSearchParams(location.search).get("lang");if(p&&S.indexOf(p)>-1)return p}catch(e){}
+ try{p=localStorage.getItem("lang");if(p&&S.indexOf(p)>-1)return p}catch(e){}
+ var L=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"en"];
+ for(i=0;i<L.length;i++){p=String(L[i]||"").toLowerCase().split("-")[0];if(S.indexOf(p)>-1)return p}
+ return "en"};
+(function(){var l=window.__pickLang(),h=document.documentElement;if(l!=="en"){h.lang=l;h.classList.add("i18n-wait");if(l==="ar")h.dir="rtl";setTimeout(function(){h.classList.remove("i18n-wait")},2500)}})();
+</script>
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Imran Hussain — Production & Operations Leader">
@@ -30,7 +39,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -83,8 +92,8 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--amber);color:#14110a}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
-.skip{position:absolute;left:-999px;top:12px;background:var(--amber);color:#14110a;padding:10px 16px;border-radius:10px;z-index:100;font-weight:600}
-.skip:focus{left:12px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--amber);color:#14110a;padding:10px 16px;border-radius:10px;z-index:100;font-weight:600}
+.skip:focus{top:12px}
 
 /* subtle paper grain + top glow */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -370,11 +379,44 @@ footer a:hover{color:var(--ink)}
   .pulse::after{animation:none}
 }
 
+/* ---------- LANGUAGE SWITCHER + RTL ---------- */
+.i18n-wait body{opacity:0}
+.brand{white-space:nowrap}
+@media(max-width:1160px){.nav ul{gap:20px}.nav .nav-cta{display:none}}
+@media(max-width:1000px){.nav ul{gap:14px;font-size:13.5px}}
+.menu-btn{flex:none}
+@media(max-width:520px){.nav .wrap{gap:10px}.lang-sw svg{display:none}.lang-sw select{padding-inline:12px}}
+.lang-sw{position:relative;display:inline-flex;align-items:center;height:38px;border:1px solid var(--line-2);border-radius:999px;color:var(--ink-2);transition:border-color .2s,color .2s}
+.lang-sw:hover,.lang-sw:focus-within{border-color:var(--amber);color:var(--ink)}
+.lang-sw svg{position:absolute;inset-inline-start:11px;width:15px;height:15px;pointer-events:none;color:var(--amber)}
+.lang-sw select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:inherit;font:500 12.5px/1 var(--mono);letter-spacing:.06em;height:100%;padding-inline:32px 14px;cursor:pointer;border-radius:999px}
+.lang-sw select:focus-visible{outline:none}
+.lang-sw option{background:#121a17;color:#ece8de}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",var(--sans)}
+[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .hero .role,[dir=rtl] .edge p,[dir=rtl] .win b{font-family:"IBM Plex Sans Arabic",var(--serif);letter-spacing:0;line-height:1.3}
+[dir=rtl] h2{font-weight:500}
+[dir=rtl] h2 em,[dir=rtl] .hero .role span,[dir=rtl] .win b{font-style:normal}
+[dir=rtl] .eyebrow,[dir=rtl] .now-card small,[dir=rtl] .cred .k,[dir=rtl] .edge .k,[dir=rtl] .c-item small,[dir=rtl] .c-qr small,[dir=rtl] .live,[dir=rtl] .badge,[dir=rtl] .stage .io{font-family:"IBM Plex Sans Arabic",var(--sans);letter-spacing:0;font-size:13px}
+[dir=rtl] .job li{padding-left:0;padding-right:22px}
+[dir=rtl] .job li::before{left:auto;right:0}
+[dir=rtl] .ladder{border-left:0;border-right:1px solid var(--line-2);margin-left:0;margin-right:5px}
+[dir=rtl] .rung{padding:0 26px 26px 0}
+[dir=rtl] .rung:last-child{padding-bottom:0}
+[dir=rtl] .rung::before{left:auto;right:-6px}
+[dir=rtl] .now-card{left:36px;right:-18px}
+@media(max-width:520px){[dir=rtl] .now-card{left:12px;right:12px}}
+[dir=rtl] .portrait::before{inset:-14px 14px 14px -14px}
+[dir=rtl] .c-item .copy{margin-left:0;margin-right:auto}
+[dir=rtl] .plant .line-flow{direction:ltr}
+[dir=rtl] .plant .txt{direction:rtl;text-align:right}
+[dir=rtl] .stage .n{font-family:var(--mono)}
+
 /* ---------- PRINT: prints as a clean one-page-ish CV ---------- */
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11pt}
-  body::before,.nav,.hero-ctas,.portrait,.process,.c-item .copy,footer,.skip{display:none!important}
+  body::before,.nav,.lang-sw,.hero-ctas,.portrait,.process,.c-item .copy,footer,.skip{display:none!important}
   section{padding:10pt 0}
   .hero{padding:0}
   h1,h2,h3,.lead,.job li,.cap p,.stat p,.cred p,.rung p{color:#111!important}
@@ -389,24 +431,33 @@ footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Imran Hussain, back to top"><span class="mono-mark">IH</span>Imran Hussain</a>
     <nav aria-label="Primary">
       <ul id="menu">
-        <li><a href="#impact">Impact</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#credentials">Credentials</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#impact" data-i18n="nav.impact">Impact</a></li>
+        <li><a href="#expertise" data-i18n="sec.expertise">Expertise</a></li>
+        <li><a href="#experience" data-i18n="sec.experience">Experience</a></li>
+        <li><a href="#process" data-i18n="nav.process">Process</a></li>
+        <li><a href="#credentials" data-i18n="sec.credentials">Credentials</a></li>
+        <li><a href="#contact" data-i18n="sec.contact">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-right">
+    <label class="lang-sw"><span class="sr-only">Language</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <select id="langSel" aria-label="Language">
+        <option value="en" lang="en">EN</option>
+        <option value="pt" lang="pt">PT</option>
+        <option value="nl" lang="nl">NL</option>
+        <option value="ar" lang="ar">عربي</option>
+      </select>
+    </label>
     <a class="nav-li" href="https://www.linkedin.com/in/imran-hussain-96038569/" target="_blank" rel="noopener" aria-label="Imran Hussain on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-    <a class="btn btn-primary btn-sm nav-cta" href="mailto:imranhusain1762@hotmail.com?subject=Opportunity%20for%20Imran%20Hussain">Get in touch</a>
+    <a class="btn btn-primary btn-sm nav-cta" href="mailto:imranhusain1762@hotmail.com?subject=Opportunity%20for%20Imran%20Hussain" data-i18n="nav.cta">Get in touch</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -419,26 +470,26 @@ footer a:hover{color:var(--ink)}
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="rv">
-        <span class="eyebrow">Production &amp; Operations Leader</span>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Production &amp; Operations Leader</span>
         <h1><span class="ln"><span>Imran</span></span><span class="ln"><span>Hussain</span></span></h1>
-        <p class="role">Biodiesel production, maintenance <span>&amp;</span> supply chain, run to <span>spec</span> and on budget.</p>
-        <p class="lead">15+ years keeping operations efficient, compliant and cost-controlled. I&rsquo;ve led production, maintenance workshops, inventory, IT systems and audit teams, so I see the whole plant, not just one department.</p>
+        <p class="role" data-i18n="hero.role">Biodiesel production, maintenance <span>&amp;</span> supply chain, run to <span>spec</span> and on budget.</p>
+        <p class="lead" data-i18n="hero.lead">15+ years keeping operations efficient, compliant and cost-controlled. I&rsquo;ve led production, maintenance workshops, inventory, IT systems and audit teams, so I see the whole plant, not just one department.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="mailto:imranhusain1762@hotmail.com?subject=Opportunity%20for%20Imran%20Hussain">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Email me
+            <span data-i18n="btn.email">Email me</span>
           </a>
-          <a class="btn btn-ghost" href="assets/Imran_Hussain_CV.pdf" download>Download CV
+          <a class="btn btn-ghost" href="assets/Imran_Hussain_CV.pdf" download><span data-i18n="btn.cv">Download CV</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#experience">See experience
+          <a class="btn btn-ghost" href="#experience"><span data-i18n="btn.xp">See experience</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
         </div>
         <div class="meta-row">
-          <span><i class="dot" aria-hidden="true"></i>Based in Portugal</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>5 languages</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>ISO 9001:2015 Internal Auditor</span>
+          <span><i class="dot" aria-hidden="true"></i><span data-i18n="meta.based">Based in Portugal</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-i18n="meta.langs">5 languages</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="meta.iso">ISO 9001:2015 Internal Auditor</span></span>
         </div>
       </div>
 
@@ -448,7 +499,7 @@ footer a:hover{color:var(--ink)}
         </div>
         <figcaption class="now-card">
           <span class="pulse" aria-hidden="true"></span>
-          <div><small>Currently</small><b>Production In-Charge</b><i>BioAdvance &ndash; The Next Generation, Lda.</i></div>
+          <div><small data-i18n="now.small">Currently</small><b data-i18n="role.pic">Production In-Charge</b><i>BioAdvance &ndash; The Next Generation, Lda.</i></div>
         </figcaption>
       </figure>
     </div>
@@ -460,23 +511,23 @@ footer a:hover{color:var(--ink)}
       <div class="impact-grid rv">
         <div class="stat">
           <div class="num"><span data-count="20">20</span><span class="unit">%</span></div>
-          <p>Fewer stockouts and less excess inventory</p>
-          <small>ERP stock control &middot; ABANA</small>
+          <p data-i18n="st1.p">Fewer stockouts and less excess inventory</p>
+          <small data-i18n="st1.s">ERP stock control &middot; ABANA</small>
         </div>
         <div class="stat">
           <div class="num"><span data-count="15">15</span><span class="unit">%</span></div>
-          <p>Lower operating costs through process improvement</p>
-          <small>Operations &middot; Anjal Al Khaleej</small>
+          <p data-i18n="st2.p">Lower operating costs through process improvement</p>
+          <small data-i18n="st2.s">Operations &middot; Anjal Al Khaleej</small>
         </div>
         <div class="stat">
           <div class="num"><span data-count="20">20</span><sup>+</sup></div>
-          <p>Employees led across operations teams</p>
-          <small>Team leadership</small>
+          <p data-i18n="st3.p">Employees led across operations teams</p>
+          <small data-i18n="st3.s">Team leadership</small>
         </div>
         <div class="stat">
           <div class="num"><span data-count="15">15</span><sup>+</sup></div>
-          <p>Years in production and operations since 2009</p>
-          <small>6 roles &middot; 3 employers</small>
+          <p data-i18n="st4.p">Years in production and operations since 2009</p>
+          <small data-i18n="st4.s">6 roles &middot; 3 employers</small>
         </div>
       </div>
     </div>
@@ -487,42 +538,42 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="sec-head split">
         <div class="rv">
-          <span class="eyebrow">Expertise</span>
-          <h2>Four disciplines, <em>one</em> operator.</h2>
+          <span class="eyebrow" data-i18n="sec.expertise">Expertise</span>
+          <h2 data-i18n="exp.h2">Four disciplines, <em>one</em> operator.</h2>
         </div>
-        <p class="lead rv">Most plants split these across separate managers. I&rsquo;ve run each of them myself, which means fewer hand-off gaps between production, maintenance, stores and quality.</p>
+        <p class="lead rv" data-i18n="exp.lead">Most plants split these across separate managers. I&rsquo;ve run each of them myself, which means fewer hand-off gaps between production, maintenance, stores and quality.</p>
       </div>
 
       <div class="cap-grid">
         <article class="cap rv">
           <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></div>
-          <h3>Production &amp; process control</h3>
-          <p>Running biodiesel production day to day: holding process parameters, protecting product quality and pushing yield.</p>
+          <h3 data-i18n="cap1.h">Production &amp; process control</h3>
+          <p data-i18n="cap1.p">Running biodiesel production day to day: holding process parameters, protecting product quality and pushing yield.</p>
           <div class="tags"><span class="tag">Biodiesel</span><span class="tag">High-FFA feedstock</span><span class="tag">Process parameters</span><span class="tag">Yield</span></div>
         </article>
         <article class="cap rv">
           <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
-          <h3>Maintenance &amp; reliability</h3>
-          <p>Preventive maintenance programmes, contractor management and coordinating repairs with production to minimise downtime.</p>
+          <h3 data-i18n="cap2.h">Maintenance &amp; reliability</h3>
+          <p data-i18n="cap2.p">Preventive maintenance programmes, contractor management and coordinating repairs with production to minimise downtime.</p>
           <div class="tags"><span class="tag">Preventive maintenance</span><span class="tag">Equipment reliability</span><span class="tag">Contractors</span></div>
         </article>
         <article class="cap rv">
           <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9-5-9 5 9 5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></div>
-          <h3>Inventory &amp; supply chain</h3>
-          <p>Inventory planning and ERP stock control that keeps materials available without tying cash up in excess stock.</p>
+          <h3 data-i18n="cap3.h">Inventory &amp; supply chain</h3>
+          <p data-i18n="cap3.p">Inventory planning and ERP stock control that keeps materials available without tying cash up in excess stock.</p>
           <div class="tags"><span class="tag">ERP / SAP</span><span class="tag">Inventory control</span><span class="tag">Logistics</span><span class="tag">Vendor management</span></div>
         </article>
         <article class="cap rv">
           <div class="cap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>Quality, HSE &amp; audit</h3>
-          <p>Compliance audits, KPI monitoring and reporting, HSE on the plant floor, and ISO 9001:2015 quality systems.</p>
+          <h3 data-i18n="cap4.h">Quality, HSE &amp; audit</h3>
+          <p data-i18n="cap4.p">Compliance audits, KPI monitoring and reporting, HSE on the plant floor, and ISO 9001:2015 quality systems.</p>
           <div class="tags"><span class="tag">HSE compliance</span><span class="tag">ISO 9001:2015</span><span class="tag">KPI management</span><span class="tag">Audits</span></div>
         </article>
       </div>
 
       <div class="edge rv">
-        <span class="k">The edge</span>
-        <p>I also ran IT support, Citrix and ERP systems for two years, so I understand the data behind the operation, not just the reports it produces.</p>
+        <span class="k" data-i18n="edge.k">The edge</span>
+        <p data-i18n="edge.p">I also ran IT support, Citrix and ERP systems for two years, so I understand the data behind the operation, not just the reports it produces.</p>
       </div>
     </div>
   </section>
@@ -532,61 +583,61 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="sec-head split">
         <div class="rv">
-          <span class="eyebrow">Experience</span>
-          <h2>Six roles, <em>steady</em> progression.</h2>
+          <span class="eyebrow" data-i18n="sec.experience">Experience</span>
+          <h2 data-i18n="xp.h2">Six roles, <em>steady</em> progression.</h2>
         </div>
-        <p class="lead rv">From general operations to production leadership, including nine years across four functions at ABANA.</p>
+        <p class="lead rv" data-i18n="xp.lead">From general operations to production leadership, including nine years across four functions at ABANA.</p>
       </div>
 
       <div class="tl">
         <article class="job rv">
           <div>
-            <div class="when">2022 &ndash; Present</div>
-            <span class="badge"><span class="pulse" aria-hidden="true"></span>Current role</span>
+            <div class="when" data-i18n="xp.when1">2022 &ndash; Present</div>
+            <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="xp.badge">Current role</span></span>
           </div>
           <div>
-            <h3>Production In-Charge</h3>
+            <h3 data-i18n="role.pic">Production In-Charge</h3>
             <div class="co">BioAdvance &ndash; The Next Generation, Lda.</div>
             <ul>
-              <li>Lead day-to-day <strong>biodiesel production</strong> from high-FFA feedstock (used cooking oil and animal fats), from intake to on-spec product.</li>
-              <li>Run <strong>esterification and transesterification</strong>, controlling temperature, methanol ratio, catalyst dosing and reaction time.</li>
-              <li>Test <strong>FFA and moisture</strong> on every incoming lot and adjust pre-treatment to protect yield and quality.</li>
-              <li>Plan production schedules, supervise operators and shifts, and solve process upsets with <strong>root cause analysis</strong>.</li>
-              <li>Coordinate preventive maintenance with production to <strong>minimise downtime</strong>.</li>
-              <li>Keep the plant <strong>HSE-compliant</strong>, including safe methanol handling.</li>
+              <li data-i18n="j1.l1">Lead day-to-day <strong>biodiesel production</strong> from high-FFA feedstock (used cooking oil and animal fats), from intake to on-spec product.</li>
+              <li data-i18n="j1.l2">Run <strong>esterification and transesterification</strong>, controlling temperature, methanol ratio, catalyst dosing and reaction time.</li>
+              <li data-i18n="j1.l3">Test <strong>FFA and moisture</strong> on every incoming lot and adjust pre-treatment to protect yield and quality.</li>
+              <li data-i18n="j1.l4">Plan production schedules, supervise operators and shifts, and solve process upsets with <strong>root cause analysis</strong>.</li>
+              <li data-i18n="j1.l5">Coordinate preventive maintenance with production to <strong>minimise downtime</strong>.</li>
+              <li data-i18n="j1.l6">Keep the plant <strong>HSE-compliant</strong>, including safe methanol handling.</li>
             </ul>
           </div>
         </article>
 
         <article class="job rv">
           <div>
-            <div class="when">2012 &ndash; 2021<span class="dur">4 roles</span></div>
+            <div class="when">2012 &ndash; 2021<span class="dur" data-i18n="xp.dur">4 roles</span></div>
           </div>
           <div>
             <h3>ABANA</h3>
-            <div class="co">Four roles across audit, systems, maintenance and inventory</div>
+            <div class="co" data-i18n="ab.co">Four roles across audit, systems, maintenance and inventory</div>
             <div class="ladder">
               <div class="rung">
                 <div class="yr">2021</div>
-                <h4>Inventory Control Manager</h4>
-                <p>Managed inventory planning and ERP stock control.</p>
-                <div class="win"><b>&minus;20%</b> stockouts and excess inventory</div>
+                <h4 data-i18n="r1.h">Inventory Control Manager</h4>
+                <p data-i18n="r1.p">Managed inventory planning and ERP stock control.</p>
+                <div class="win" data-i18n="r1.w"><b>&minus;20%</b> stockouts and excess inventory</div>
               </div>
               <div class="rung">
                 <div class="yr">2019 &ndash; 2021</div>
-                <h4>Workshop Manager</h4>
-                <p>Led maintenance operations, preventive maintenance programmes, contractor management and equipment reliability improvements.</p>
+                <h4 data-i18n="r2.h">Workshop Manager</h4>
+                <p data-i18n="r2.p">Led maintenance operations, preventive maintenance programmes, contractor management and equipment reliability improvements.</p>
               </div>
               <div class="rung">
                 <div class="yr">2016 &ndash; 2018</div>
-                <h4>System Support Manager</h4>
-                <p>Managed IT support, Citrix and ERP systems, asset control and business continuity support.</p>
+                <h4 data-i18n="r3.h">System Support Manager</h4>
+                <p data-i18n="r3.p">Managed IT support, Citrix and ERP systems, asset control and business continuity support.</p>
               </div>
               <div class="rung">
                 <div class="yr">2012 &ndash; 2015</div>
-                <h4>Audit Supervisor</h4>
-                <p>Managed ATM operations, compliance audits, KPI monitoring and reporting, and staff performance reviews.</p>
-                <div class="win"><b>100%</b> ATM uptime</div>
+                <h4 data-i18n="r4.h">Audit Supervisor</h4>
+                <p data-i18n="r4.p">Managed ATM operations, compliance audits, KPI monitoring and reporting, and staff performance reviews.</p>
+                <div class="win" data-i18n="r4.w"><b>100%</b> ATM uptime</div>
               </div>
             </div>
           </div>
@@ -597,13 +648,13 @@ footer a:hover{color:var(--ink)}
             <div class="when">2009 &ndash; 2012</div>
           </div>
           <div>
-            <h3>Operations Manager</h3>
+            <h3 data-i18n="j3.h">Operations Manager</h3>
             <div class="co">Anjal Al Khaleej Co.</div>
             <ul>
-              <li>Oversaw <strong>operations, finance, HR and budgeting</strong>.</li>
-              <li>Led process improvements across the business.</li>
+              <li data-i18n="j3.l1">Oversaw <strong>operations, finance, HR and budgeting</strong>.</li>
+              <li data-i18n="j3.l2">Led process improvements across the business.</li>
             </ul>
-            <div class="win"><b>&minus;15%</b> operating costs</div>
+            <div class="win" data-i18n="j3.w"><b>&minus;15%</b> operating costs</div>
           </div>
         </article>
       </div>
@@ -615,15 +666,15 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="sec-head split">
         <div class="rv">
-          <span class="eyebrow">Current focus</span>
-          <h2>From raw feedstock <em>to</em> on&#8209;spec fuel.</h2>
+          <span class="eyebrow" data-i18n="pr.eyebrow">Current focus</span>
+          <h2 data-i18n="pr.h2">From raw feedstock <em>to</em> on&#8209;spec fuel.</h2>
         </div>
-        <p class="lead rv">The five process stages I oversee in biodiesel production from high free-fatty-acid (FFA) feedstock. Watch a batch move through the line.</p>
+        <p class="lead rv" data-i18n="pr.lead">The five process stages I oversee in biodiesel production from high free-fatty-acid (FFA) feedstock. Watch a batch move through the line.</p>
       </div>
       <div class="plant" id="plant">
         <div class="plant-bar">
-          <span class="live"><span class="pulse" aria-hidden="true"></span>Batch in progress</span>
-          <div class="legend" aria-hidden="true"><span><i style="background:#8a5a1c"></i>Feedstock</span><span><i style="background:#e6bd5c"></i>Biodiesel</span><span><i style="background:#6b4517"></i>Glycerol</span><span><i style="background:#cfe3ea"></i>Methanol</span></div>
+          <span class="live"><span class="pulse" aria-hidden="true"></span><span data-i18n="pr.live">Batch in progress</span></span>
+          <div class="legend" aria-hidden="true"><span><i style="background:#8a5a1c"></i><span data-i18n="lg.feed">Feedstock</span></span><span><i style="background:#e6bd5c"></i><span data-i18n="lg.bio">Biodiesel</span></span><span><i style="background:#6b4517"></i><span data-i18n="lg.gly">Glycerol</span></span><span><i style="background:#cfe3ea"></i><span data-i18n="lg.meth">Methanol</span></span></div>
         </div>
         <div class="line-flow">
           <div class="stage" style="--d:0s;--pd:1.2s">
@@ -640,7 +691,7 @@ footer a:hover{color:var(--ink)}
   <path class="v-hi" d="M32 40 V100"/>
   <path d="M96 52 H110 V44" fill="none" stroke="#5f6b64" stroke-width="1.4"/><circle cx="110" cy="42" r="3" fill="none" stroke="#5f6b64"/>
 </svg>
-            <div class="txt"><div class="n">01</div><h3>Feedstock</h3><span class="io">IN: high-FFA oils &amp; fats</span><p>Raw oils and fats are received and checked before they enter the process.</p></div>
+            <div class="txt"><div class="n">01</div><h3 data-i18n="lg.feed">Feedstock</h3><span class="io" data-i18n="s1.io">IN: high-FFA oils &amp; fats</span><p data-i18n="s1.p">Raw oils and fats are received and checked before they enter the process.</p></div>
           </div>
           <div class="stage" style="--d:1.5s;--pd:2.7s">
             <svg class="vessel" viewBox="0 0 120 150" aria-hidden="true">
@@ -656,7 +707,7 @@ footer a:hover{color:var(--ink)}
   <path class="v-hi" d="M32 40 V100"/>
   <path class="jacket" d="M20 64 V118 Q20 130 34 130 H86 Q100 130 100 118 V64"/><rect x="52" y="3" width="16" height="9" rx="2" fill="#2a3530" stroke="#5f6b64"/><line x1="60" y1="12" x2="60" y2="96" stroke="#9aa59e" stroke-width="1.6"/><rect class="imp" x="44" y="93" width="32" height="5" rx="2.5" fill="#cfd5cf"/><rect class="imp" x="48" y="72" width="24" height="4" rx="2" fill="#cfd5cf" style="animation-delay:.27s"/>
 </svg>
-            <div class="txt"><div class="n">02</div><h3>Esterification</h3><span class="io">+ acid catalyst &middot; heat</span><p>Free fatty acids are converted to esters under heat and agitation, cutting FFA for the main reaction.</p></div>
+            <div class="txt"><div class="n">02</div><h3 data-i18n="s2.h">Esterification</h3><span class="io" data-i18n="s2.io">+ acid catalyst &middot; heat</span><p data-i18n="s2.p">Free fatty acids are converted to esters under heat and agitation, cutting FFA for the main reaction.</p></div>
           </div>
           <div class="stage" style="--d:3.0s;--pd:4.6s">
             <svg class="vessel" viewBox="0 0 120 150" aria-hidden="true">
@@ -672,7 +723,7 @@ footer a:hover{color:var(--ink)}
   <path class="v-hi" d="M32 40 V100"/>
   <rect x="52" y="3" width="16" height="9" rx="2" fill="#2a3530" stroke="#5f6b64"/><line x1="60" y1="12" x2="60" y2="96" stroke="#9aa59e" stroke-width="1.6"/><rect class="imp" x="44" y="93" width="32" height="5" rx="2.5" fill="#cfd5cf"/><rect class="imp" x="48" y="72" width="24" height="4" rx="2" fill="#cfd5cf" style="animation-delay:.27s"/><path d="M78 8 V16" stroke="#5f6b64" stroke-width="3" stroke-linecap="round"/>
 </svg>
-            <div class="txt"><div class="n">03</div><h3>Transesterification</h3><span class="io">+ methanol &middot; catalyst</span><p>Oil reacts with methanol to form methyl esters (biodiesel). Glycerol settles out at the bottom.</p></div>
+            <div class="txt"><div class="n">03</div><h3 data-i18n="s3.h">Transesterification</h3><span class="io" data-i18n="s3.io">+ methanol &middot; catalyst</span><p data-i18n="s3.p">Oil reacts with methanol to form methyl esters (biodiesel). Glycerol settles out at the bottom.</p></div>
           </div>
           <div class="stage" style="--d:4.9s;--pd:6.5s">
             <svg class="vessel" viewBox="0 0 120 150" aria-hidden="true">
@@ -688,7 +739,7 @@ footer a:hover{color:var(--ink)}
   <path class="v-hi" d="M32 40 V100"/>
   <circle class="led" cx="108" cy="58" r="3"/><circle class="led l2" cx="108" cy="74" r="3"/><circle class="led l3" cx="108" cy="90" r="3"/><g class="ok" style="--d:6.2s"><circle cx="92" cy="22" r="10" fill="#8cbea0"/><path d="M87.5 22.5 l3 3 6-6.5" fill="none" stroke="#0b100e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
-            <div class="txt"><div class="n">04</div><h3>Quality control</h3><span class="io">Parameters &amp; product checks</span><p>Process parameters and product quality are monitored, so each batch meets specification.</p></div>
+            <div class="txt"><div class="n">04</div><h3 data-i18n="s4.h">Quality control</h3><span class="io" data-i18n="s4.io">Parameters &amp; product checks</span><p data-i18n="s4.p">Process parameters and product quality are monitored, so each batch meets specification.</p></div>
           </div>
           <div class="stage" style="--d:6.8s">
             <svg class="vessel" viewBox="0 0 120 150" aria-hidden="true">
@@ -704,10 +755,10 @@ footer a:hover{color:var(--ink)}
   <path class="v-hi" d="M32 40 V100"/>
   <path d="M60 2 V14" stroke="#5f6b64" stroke-width="3" stroke-linecap="round"/><g stroke="#5f6b64" stroke-width="1"><line x1="106" y1="36" x2="106" y2="122"/><line x1="103" y1="36" x2="109" y2="36"/><line x1="103" y1="46" x2="106" y2="46"/><line x1="103" y1="56" x2="109" y2="56"/><line x1="103" y1="66" x2="106" y2="66"/><line x1="103" y1="76" x2="109" y2="76"/><line x1="103" y1="86" x2="106" y2="86"/><line x1="103" y1="96" x2="109" y2="96"/><line x1="103" y1="106" x2="106" y2="106"/><line x1="103" y1="116" x2="109" y2="116"/></g><g transform="translate(0,36)"><g class="gauge-ptr" style="--d:6.8s"><path d="M112 0 l6 -4 v8z" fill="#8cbea0"/></g></g>
 </svg>
-            <div class="txt"><div class="n">05</div><h3>Yield optimisation</h3><span class="io">OUT: on-spec biodiesel</span><p>Tuning the process to get more on-spec biodiesel from every tonne of feedstock, safely.</p></div>
+            <div class="txt"><div class="n">05</div><h3 data-i18n="s5.h">Yield optimisation</h3><span class="io" data-i18n="s5.io">OUT: on-spec biodiesel</span><p data-i18n="s5.p">Tuning the process to get more on-spec biodiesel from every tonne of feedstock, safely.</p></div>
           </div>
         </div>
-        <p class="plant-note">Simplified illustration of the process; not to scale.</p>
+        <p class="plant-note" data-i18n="pr.note">Simplified illustration of the process; not to scale.</p>
       </div>
     </div>
   </section>
@@ -717,30 +768,30 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="sec-head">
         <div class="rv">
-          <span class="eyebrow">Credentials</span>
-          <h2>Qualified <em>and</em> certified.</h2>
+          <span class="eyebrow" data-i18n="sec.credentials">Credentials</span>
+          <h2 data-i18n="cr.h2">Qualified <em>and</em> certified.</h2>
         </div>
       </div>
       <div class="cred-grid">
         <div class="cred rv">
-          <div class="k">Certification</div>
-          <h3>ISO 9001:2015 Internal Quality Auditor</h3>
-          <p>Quality management systems and internal audit.</p>
+          <div class="k" data-i18n="cr.k1">Certification</div>
+          <h3 data-i18n="cr.t1">ISO 9001:2015 Internal Quality Auditor</h3>
+          <p data-i18n="cr.p1">Quality management systems and internal audit.</p>
         </div>
         <div class="cred rv">
-          <div class="k">Education</div>
-          <h3>Bachelor of Computer Science</h3>
+          <div class="k" data-i18n="cr.k2">Education</div>
+          <h3 data-i18n="cr.t2">Bachelor of Computer Science</h3>
           <p>Hazara University</p>
         </div>
         <div class="cred rv">
-          <div class="k">Systems</div>
+          <div class="k" data-i18n="cr.k3">Systems</div>
           <h3>ERP / SAP &amp; Citrix</h3>
-          <p>Hands-on as a user and as the person supporting them.</p>
+          <p data-i18n="cr.p3">Hands-on as a user and as the person supporting them.</p>
         </div>
         <div class="cred rv">
-          <div class="k">Languages</div>
-          <h3>Five languages</h3>
-          <div class="langs"><span class="tag">English</span><span class="tag">Portuguese</span><span class="tag">Arabic</span><span class="tag">Urdu</span><span class="tag">Hindi</span></div>
+          <div class="k" data-i18n="cr.k4">Languages</div>
+          <h3 data-i18n="cr.t4">Five languages</h3>
+          <div class="langs"><span class="tag" data-i18n="lang.en">English</span><span class="tag" data-i18n="lang.pt">Portuguese</span><span class="tag" data-i18n="lang.ar">Arabic</span><span class="tag" data-i18n="lang.ur">Urdu</span><span class="tag" data-i18n="lang.hi">Hindi</span></div>
         </div>
       </div>
     </div>
@@ -751,23 +802,23 @@ footer a:hover{color:var(--ink)}
     <div class="wrap">
       <div class="cta-box rv">
         <div>
-          <span class="eyebrow">Contact</span>
-          <h2>Need a plant that runs <em>smoother</em>?</h2>
-          <p class="lead">Let&rsquo;s talk about production, operations or plant management roles in Portugal and beyond.</p>
+          <span class="eyebrow" data-i18n="sec.contact">Contact</span>
+          <h2 data-i18n="ct.h2">Need a plant that runs <em>smoother</em>?</h2>
+          <p class="lead" data-i18n="ct.lead">Let&rsquo;s talk about production, operations or plant management roles in Portugal and beyond.</p>
         </div>
         <div class="c-list">
           <div class="c-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <a href="mailto:imranhusain1762@hotmail.com?subject=Opportunity%20for%20Imran%20Hussain"><small>Email</small><span>imranhusain1762@hotmail.com</span></a>
-            <button class="copy" type="button" data-copy="imranhusain1762@hotmail.com" aria-label="Copy email address">Copy</button>
+            <a href="mailto:imranhusain1762@hotmail.com?subject=Opportunity%20for%20Imran%20Hussain"><small data-i18n="ct.email">Email</small><span dir="ltr">imranhusain1762@hotmail.com</span></a>
+            <button class="copy" type="button" data-copy="imranhusain1762@hotmail.com" aria-label="Copy email address" data-i18n="ct.copy">Copy</button>
           </div>
           <a class="c-item" href="tel:+351920116693">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>
-            <div><small>Phone</small><span>+351 920 116 693</span></div>
+            <div><small data-i18n="ct.phone">Phone</small><span dir="ltr">+351 920 116 693</span></div>
           </a>
           <div class="c-item" style="cursor:default">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
-            <div><small>Location</small><span>Portugal</span></div>
+            <div><small data-i18n="ct.loc">Location</small><span data-i18n="ct.locv">Portugal</span></div>
           </div>
           <a class="c-item" href="https://www.linkedin.com/in/imran-hussain-96038569/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -775,7 +826,7 @@ footer a:hover{color:var(--ink)}
           </a>
           <div class="c-qr">
             <img src="assets/linkedin-qr.svg" width="96" height="96" alt="QR code linking to Imran Hussain's LinkedIn profile">
-            <div><small>Scan to connect</small><span>Open my LinkedIn profile on your phone.</span></div>
+            <div><small data-i18n="ct.scan">Scan to connect</small><span data-i18n="ct.scanp">Open my LinkedIn profile on your phone.</span></div>
           </div>
         </div>
       </div>
@@ -786,10 +837,11 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>&copy; <span id="yr">2026</span> Imran Hussain</span>
-    <a href="#top">Back to top &uarr;</a>
+    <a href="#top" data-i18n="ft.top">Back to top &uarr;</a>
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script>
 (function(){
   var d=document.documentElement; d.classList.add('js');
@@ -827,7 +879,7 @@ footer a:hover{color:var(--ink)}
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(ev){
       ev.preventDefault(); ev.stopPropagation();
-      try{ navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}); }catch(e){}
+      try{ navigator.clipboard.writeText(b.dataset.copy).then(function(){var t=window.i18nT||function(k){return k==='copied'?'Copied':'Copy'};b.textContent=t('copied');setTimeout(function(){b.textContent=t('ct.copy')},1600)}); }catch(e){}
     });
   });
 })();
